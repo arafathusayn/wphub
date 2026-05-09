@@ -1,14 +1,15 @@
 {
-  "name": "@wpcrhub/_spike",
+  "name": "@wpcrhub/site-1",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "prebuild": "bun ./scripts/prebuild.ts",
+    "build": "bun run prebuild && vite build",
     "preview": "vite preview",
     "typecheck": "bunx tsc --noEmit",
-    "test": "echo 'no tests for _spike'",
+    "test": "echo 'no tests for site-1'",
     "clean": "rm -rf dist .output .vinxi .tanstack"
   },
   "dependencies": {

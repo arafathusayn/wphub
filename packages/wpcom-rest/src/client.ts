@@ -1,9 +1,11 @@
+import type { z } from "zod";
 import {
   WPError,
   WPHttpError,
   WPNetworkError,
   WPNotFoundError,
   WPRateLimitError,
+  WPSchemaError,
 } from "./errors.ts";
 
 /**
@@ -33,9 +35,9 @@ const DEFAULT_RETRY_DELAY_MS = 200;
 /**
  * Anonymous WP.com REST client.
  *
- * Single responsibility: HTTP transport against `/wp/v2/sites/{blogId}/...`.
- * Schema validation, image rewriting, slug enumeration, and caching are
- * separate modules that compose with this one.
+ * Single responsibility: HTTP transport + optional Zod validation against
+ * `/wp/v2/sites/{blogId}/...`. Image rewriting, slug enumeration, ledger
+ * generation, and caching are separate modules that compose with this one.
  */
 export class WPClient {
   readonly blogId: number;
@@ -53,11 +55,25 @@ export class WPClient {
     this.retryDelayMs = opts.retryDelayMs ?? DEFAULT_RETRY_DELAY_MS;
   }
 
-  /** GET `/wp/v2/sites/{blogId}{path}` and parse JSON. */
-  async get<T>(path: string): Promise<T> {
+  /**
+   * GET `/wp/v2/sites/{blogId}{path}`.
+   *
+   * Two forms:
+   *   - `get<T>(path)` — type-asserts the response. No runtime validation.
+   *     Pragmatic for cases where the schema isn't worth declaring.
+   *   - `get(path, schema)` — validates the response with Zod and returns
+   *     the parsed type. Throws `WPSchemaError` on mismatch.
+   */
+  async get<T>(path: string): Promise<T>;
+  async get<S extends z.ZodTypeAny>(path: string, schema: S): Promise<z.infer<S>>;
+  async get(path: string, schema?: z.ZodTypeAny): Promise<unknown> {
     const url = this.url(path);
     const res = await this.fetchWithRetry(url);
-    return (await res.json()) as T;
+    const json = await res.json();
+    if (!schema) return json;
+    const parsed = schema.safeParse(json);
+    if (!parsed.success) throw new WPSchemaError(url, parsed.error);
+    return parsed.data;
   }
 
   /** Build a fully-qualified URL for a path under this blog. */
@@ -95,7 +111,6 @@ export class WPClient {
 
         throw new WPHttpError(res.status, res.statusText, url);
       } catch (err) {
-        // Re-throw typed errors immediately (already final).
         if (err instanceof WPError) throw err;
         lastError = err;
         if (attempt < this.retries - 1) {

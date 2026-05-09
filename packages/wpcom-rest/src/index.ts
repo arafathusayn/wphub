@@ -1,16 +1,17 @@
 /**
  * @wpcrhub/wpcom-rest — local-only workspace package.
  *
- * Surface (Phase 0):
+ * Surface (Phase 1):
  *   - WPClient + typed errors (transport)
- *   - WPPost / WPSlug / WPRendered (entity types)
- *   - listPostSlugs / listPageSlugs (build-time enumeration)
+ *   - Zod schemas + inferred types (Post, Page, Term, Media, User, Settings)
+ *   - listPostSlugs / listPageSlugs / listPostLedgerEntries / listPageLedgerEntries
  *   - photon / srcset (image CDN helpers)
- *
- * Coming in Phase 1 per PRD §F1: Zod schemas, WPCache + prefetchAll,
- * redirects/ledger, Vite dev plugin.
+ *   - WPCache + prefetchAll + fingerprint (build-time content cache)
+ *   - Ledger diff + redirect emitters (Cloudflare Pages, Vercel)
+ *   - wpcomDev() Vite plugin (in-memory dev cache + /__wp/refresh)
  */
 
+export { fingerprint, prefetchAll, WPCache } from "./cache.ts";
 export {
   type Fetcher,
   WPClient,
@@ -22,7 +23,24 @@ export {
   WPNetworkError,
   WPNotFoundError,
   WPRateLimitError,
+  WPReservedSlugError,
+  WPSchemaError,
 } from "./errors.ts";
 export { type PhotonOpts, photon, srcset } from "./images.ts";
-export { listPageSlugs, listPostSlugs } from "./slugs.ts";
-export type { WPPost, WPRendered, WPSlug } from "./types.ts";
+export {
+  buildLedger,
+  diffLedgers,
+  emitCloudflareRedirects,
+  emitVercelRedirects,
+  type Ledger,
+  type LedgerDiff,
+  validateReserved,
+} from "./redirects.ts";
+export * from "./schemas/index.ts";
+export {
+  listPageLedgerEntries,
+  listPageSlugs,
+  listPostLedgerEntries,
+  listPostSlugs,
+} from "./slugs.ts";
+export { wpcomDev } from "./vite-plugin.ts";

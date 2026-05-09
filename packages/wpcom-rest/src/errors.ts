@@ -1,11 +1,14 @@
 /**
  * Typed error hierarchy for WP REST failures.
  *
- * Callers can branch with `instanceof` to recover from specific cases
- * (e.g., notFound → 404 page, rateLimit → wait-and-retry) without parsing
- * error messages. Plain HTTP failures land as `WPHttpError`; transport
- * failures (DNS, TLS, abort) land as `WPNetworkError`.
+ * Callers branch with `instanceof` to recover from specific cases (404 →
+ * route notFound, 429 → backoff, schema mismatch → log + degrade) without
+ * parsing error messages. Plain HTTP failures land as `WPHttpError`;
+ * transport failures (DNS, TLS, abort) land as `WPNetworkError`; runtime
+ * Zod validation failures land as `WPSchemaError`.
  */
+
+import type { ZodError } from "zod";
 
 export class WPError extends Error {
   readonly url: string;
@@ -53,5 +56,35 @@ export class WPNetworkError extends WPError {
   constructor(url: string, cause: unknown) {
     super(`WP REST network failure for ${url}`, url, cause);
     this.name = "WPNetworkError";
+  }
+}
+
+export class WPSchemaError extends WPError {
+  readonly zodError: ZodError;
+
+  constructor(url: string, zodError: ZodError) {
+    super(
+      `WP REST schema validation failed for ${url}: ${zodError.issues
+        .slice(0, 3)
+        .map((i) => `${i.path.join(".")}: ${i.message}`)
+        .join("; ")}`,
+      url,
+      zodError,
+    );
+    this.name = "WPSchemaError";
+    this.zodError = zodError;
+  }
+}
+
+export class WPReservedSlugError extends WPError {
+  readonly collisions: ReadonlyArray<{ id: number; slug: string }>;
+
+  constructor(collisions: ReadonlyArray<{ id: number; slug: string }>) {
+    super(
+      `Reserved slug collision: ${collisions.map((c) => `${c.slug} (id=${c.id})`).join(", ")}`,
+      "",
+    );
+    this.name = "WPReservedSlugError";
+    this.collisions = collisions;
   }
 }

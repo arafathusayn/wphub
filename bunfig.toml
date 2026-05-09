@@ -1,0 +1,9 @@
+# Bun config. See https://bun.com/docs/runtime/bunfig
+
+[install]
+# `bun add` saves exact versions, not ranges.
+exact = true
+# Isolated installs (default in Bun 1.3+) — keeps workspace deps from leaking.
+linker = "isolated"
+
+# CI sets BUN_INSTALL_FROZEN_LOCKFILE=1; locally, `bun install --frozen-lockfile`.

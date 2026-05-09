@@ -4,8 +4,8 @@ import {
   diffLedgers,
   emitCloudflareRedirects,
   type Ledger,
-  photon,
   PostSchema,
+  photon,
   srcset,
   validateReserved,
   WPClient,
@@ -17,9 +17,9 @@ import {
 
 describe("photon", () => {
   it("rewrites WP CDN URLs to i0.wp.com with the source host preserved", () => {
-    expect(
-      photon("https://example.com/wp-content/uploads/2026/01/x.jpg", { w: 800, q: 80 }),
-    ).toBe("https://i0.wp.com/example.com/wp-content/uploads/2026/01/x.jpg?w=800&quality=80");
+    expect(photon("https://example.com/wp-content/uploads/2026/01/x.jpg", { w: 800, q: 80 })).toBe(
+      "https://i0.wp.com/example.com/wp-content/uploads/2026/01/x.jpg?w=800&quality=80",
+    );
   });
 
   it("is idempotent on URLs already on i0/i1/i2.wp.com (only the query is rebuilt)", () => {
@@ -52,8 +52,12 @@ describe("WPClient", () => {
   });
 
   it("uses the injected fetcher (DIP)", async () => {
-    const fetcher = mock(async () =>
-      new Response(JSON.stringify({ ok: 1 }), { status: 200, headers: { "content-type": "application/json" } }),
+    const fetcher = mock(
+      async () =>
+        new Response(JSON.stringify({ ok: 1 }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
     );
     const c = new WPClient({ blogId: 1, fetch: fetcher });
     const res = await c.get<{ ok: number }>("/anything");
@@ -69,17 +73,20 @@ describe("WPClient", () => {
   });
 
   it("throws WPRateLimitError on persistent 429", async () => {
-    const fetcher = mock(async () => new Response("", { status: 429, statusText: "Too Many Requests" }));
+    const fetcher = mock(
+      async () => new Response("", { status: 429, statusText: "Too Many Requests" }),
+    );
     const c = new WPClient({ blogId: 1, fetch: fetcher, retries: 2, retryDelayMs: 1 });
     await expect(c.get("/limited")).rejects.toBeInstanceOf(WPRateLimitError);
   });
 
   it("validates with Zod when a schema is supplied", async () => {
-    const fetcher = mock(async () =>
-      new Response(JSON.stringify([{ id: 1, slug: "hi" }]), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }),
+    const fetcher = mock(
+      async () =>
+        new Response(JSON.stringify([{ id: 1, slug: "hi" }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
     );
     const c = new WPClient({ blogId: 1, fetch: fetcher });
     const posts = await c.get("/posts", PostSchema.array());
@@ -88,11 +95,12 @@ describe("WPClient", () => {
   });
 
   it("throws WPSchemaError when the response shape mismatches", async () => {
-    const fetcher = mock(async () =>
-      new Response(JSON.stringify([{ id: "not-a-number" }]), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }),
+    const fetcher = mock(
+      async () =>
+        new Response(JSON.stringify([{ id: "not-a-number" }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
     );
     const c = new WPClient({ blogId: 1, fetch: fetcher });
     await expect(c.get("/posts", PostSchema.array())).rejects.toBeInstanceOf(WPSchemaError);
@@ -100,8 +108,6 @@ describe("WPClient", () => {
 });
 
 describe("redirects / ledger", () => {
-  const empty: Ledger = { lastBuiltAt: "", fingerprint: "", posts: [], pages: [] };
-
   it("buildLedger sorts by id", () => {
     const l = buildLedger({
       posts: [
@@ -171,9 +177,7 @@ describe("redirects / ledger", () => {
   });
 
   it("validateReserved is a no-op when there are no collisions", () => {
-    expect(() =>
-      validateReserved([{ id: 1, slug: "team" }], ["api", "sitemap"]),
-    ).not.toThrow();
+    expect(() => validateReserved([{ id: 1, slug: "team" }], ["api", "sitemap"])).not.toThrow();
   });
 
   it("ledger diff handles empty previous ledger (first build)", () => {

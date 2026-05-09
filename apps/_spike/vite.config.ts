@@ -1,31 +1,20 @@
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
+import { listPostSlugs, WPClient } from "@wpcrhub/wpcom-rest";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
-
-const BLOG_ID = 254412406; // wpcrhub.wordpress.com
+import { BLOG_ID } from "./src/lib/wp.config.ts";
 
 /**
- * Build-time slug enumeration for content-driven routes.
- *
- * TanStack Start's `pages` config takes a synchronous array of `{ path }`,
- * so we wrap defineConfig in an async function and fetch the slug list from
- * WP.com here. Vite supports an async config factory; this is the canonical
- * way to populate `pages` from a remote source.
+ * Build-time slug enumeration via the package's WPClient (Dependency Inversion
+ * — config depends on the abstraction, not raw fetch). Vite supports an async
+ * config factory; this is the canonical way to populate `pages` from a remote
+ * source for content-driven routes.
  */
-async function listPostSlugs(): Promise<string[]> {
-  const url =
-    `https://public-api.wordpress.com/wp/v2/sites/${BLOG_ID}` +
-    `/posts?_fields=slug&per_page=100&status=publish`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`WP.com /posts ${res.status}`);
-  const posts = (await res.json()) as Array<{ slug: string }>;
-  return posts.map((p) => p.slug);
-}
-
 export default defineConfig(async () => {
-  const postSlugs = await listPostSlugs();
-  const postPaths = postSlugs.map((slug) => ({ path: `/p/${slug}` }));
+  const client = new WPClient({ blogId: BLOG_ID });
+  const slugs = await listPostSlugs(client);
+  const pages = slugs.map((slug) => ({ path: `/p/${slug}` }));
 
   return {
     server: { port: 3000 },
@@ -39,7 +28,7 @@ export default defineConfig(async () => {
           // covers static ones. No need to follow links inside rendered HTML.
           crawlLinks: false,
         },
-        pages: postPaths,
+        pages,
       }),
       viteReact(),
       nitro(),

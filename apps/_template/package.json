@@ -10,10 +10,10 @@
     "test": "echo 'template — skipped' && exit 0",
     "lint": "echo 'template — skipped' && exit 0",
     "clean": "rm -rf dist .output .vinxi .tanstack",
-    "_real-dev": "vite dev",
+    "_real-dev": "bun --bun vite dev",
     "_real-prebuild": "bun ./scripts/prebuild.ts",
-    "_real-build": "bun run _real-prebuild && vite build",
-    "_real-preview": "vite preview",
+    "_real-build": "bun run _real-prebuild && bun --bun vite build",
+    "_real-preview": "bun --bun vite preview",
     "_real-typecheck": "bunx tsc --noEmit"
   },
   "dependencies": {

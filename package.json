@@ -27,6 +27,7 @@
   "catalog": {},
   "devDependencies": {
     "@biomejs/biome": "2.4.14",
+    "@wpcrhub/wpcom-rest": "workspace:*",
     "typescript": "6.0.3"
   }
 }

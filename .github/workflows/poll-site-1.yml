@@ -1,0 +1,16 @@
+name: poll site-1
+on:
+  schedule:
+    # Every 5 minutes. Stagger across sites by adjusting the offset
+    # (e.g. site-2 uses 1-59/5, site-3 uses 2-59/5) to spread CI load.
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  poll:
+    uses: ./.github/workflows/_poll.reusable.yml
+    with:
+      blog_id: "254412406"          # wpcrhub.wordpress.com
+      build_workflow: build-site-1.yml
+      state_branch: _poll/site-1
+    secrets: inherit

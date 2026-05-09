@@ -94,14 +94,17 @@ export interface PrefetchOptions {
 export async function prefetchAll(opts: PrefetchOptions): Promise<PrefetchResult> {
   const { client, cache = new WPCache() } = opts;
 
+  // /posts and /pages are reliably public; the rest (/media, /settings,
+  // /categories, /tags) return 401 on WP.com sites in Coming Soon mode.
+  // Tolerate per-endpoint failures so dev/prefetch still works there.
   const [posts, pages, categories, tags, media, settings, postsLedger, pagesLedger] =
     await Promise.all([
       client.get(POSTS_FULL_PATH, PostSchema.array()),
       client.get(PAGES_FULL_PATH, PageSchema.array()),
-      client.get(CATEGORIES_PATH, TermSchema.array()),
-      client.get(TAGS_PATH, TermSchema.array()),
-      client.get(MEDIA_PATH, MediaSchema.array()),
-      client.get(SETTINGS_PATH, SettingsSchema),
+      tolerate("categories", () => client.get(CATEGORIES_PATH, TermSchema.array()), [] as WPTerm[]),
+      tolerate("tags", () => client.get(TAGS_PATH, TermSchema.array()), [] as WPTerm[]),
+      tolerate("media", () => client.get(MEDIA_PATH, MediaSchema.array()), [] as WPMedia[]),
+      tolerate("settings", () => client.get(SETTINGS_PATH, SettingsSchema), {} as WPSettings),
       listPostLedgerEntries(client),
       listPageLedgerEntries(client),
     ]);
@@ -178,24 +181,23 @@ async function fingerprintFromPrefetch(inputs: FingerprintInputs): Promise<strin
 
 /**
  * Standalone fingerprint — used by the polling workflow which only needs the
- * hash, not the full content. Issues 6 light requests and hashes the result.
+ * hash, not the full content. Issues 2 light requests (posts + pages) and
+ * hashes the result.
  *
- * Distinct from `prefetchAll`'s in-process fingerprint because the polling
- * workflow runs in its own process with no cache and has no need to fetch
- * full content; just the metadata each endpoint exposes via `_fields`.
+ * Only `/posts` and `/pages` are reliably public-readable on WP.com (other
+ * endpoints — /media, /settings, /categories, /tags — return 401 while a
+ * site is in Coming Soon / Private mode). Trading detection of media-only
+ * and taxonomy-only changes for the polling job staying anonymous.
+ *
+ * If a site is fully public and you want richer change detection, swap to
+ * a richer fingerprint via a configurable variant.
  */
 export async function fingerprint(client: WPClient): Promise<string> {
   type FpEntry = { id: number; modified?: string; status?: string };
-  type FpTerm = { id: number; name: string; slug: string; count: number };
-  type FpMedia = { id: number; modified: string; source_url: string };
 
-  const [posts, pages, categories, tags, media, settings] = await Promise.all([
+  const [posts, pages] = await Promise.all([
     client.get<FpEntry[]>(POSTS_FP_PATH),
     client.get<FpEntry[]>(PAGES_FP_PATH),
-    client.get<FpTerm[]>(CATEGORIES_FP_PATH),
-    client.get<FpTerm[]>(TAGS_FP_PATH),
-    client.get<FpMedia[]>(MEDIA_FP_PATH),
-    client.get<Record<string, unknown>>(SETTINGS_PATH),
   ]);
 
   const lines: string[] = [];
@@ -203,13 +205,6 @@ export async function fingerprint(client: WPClient): Promise<string> {
     lines.push(`P ${p.id} ${p.status ?? ""} ${p.modified ?? ""}`);
   for (const p of [...pages].sort((a, b) => a.id - b.id))
     lines.push(`G ${p.id} ${p.status ?? ""} ${p.modified ?? ""}`);
-  for (const t of [...categories].sort((a, b) => a.id - b.id))
-    lines.push(`C ${t.id} ${t.slug} ${t.count}`);
-  for (const t of [...tags].sort((a, b) => a.id - b.id))
-    lines.push(`T ${t.id} ${t.slug} ${t.count}`);
-  for (const m of [...media].sort((a, b) => a.id - b.id))
-    lines.push(`M ${m.id} ${m.modified} ${m.source_url}`);
-  for (const f of SETTINGS_FP_FIELDS) lines.push(`S ${f} ${settings[f] ?? ""}`);
 
   return sha256(lines.join("\n"));
 }
@@ -220,4 +215,13 @@ function stableSort<T>(arr: ReadonlyArray<T>, key: (x: T) => number): T[] {
 
 function sha256(input: string): string {
   return createHash("sha256").update(input, "utf8").digest("hex");
+}
+
+async function tolerate<T>(label: string, fn: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[wpcom-rest] /${label} unavailable (likely auth-gated); using empty fallback`, err);
+    return fallback;
+  }
 }

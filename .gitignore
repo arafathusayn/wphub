@@ -1,0 +1,28 @@
+# Credentials & build artifacts (matches at any depth)
+.wpcom-token
+.wpcom-app.json
+.env
+.env.local
+.seed-*.json
+.mcp.json
+
+# Monorepo build outputs
+node_modules/
+dist/
+.vinxi/
+.cache/
+.tanstack/
+.output/
+*.log
+*.tsbuildinfo
+
+# Claude Code session state
+.claude/
+
+# Python bytecode (in legacy/)
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

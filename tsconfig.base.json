@@ -5,7 +5,6 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "isolatedDeclarations": true,
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,

@@ -4,13 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "prebuild": "bun ./scripts/prebuild.ts",
-    "build": "bun run prebuild && vite build",
-    "preview": "vite preview",
-    "typecheck": "bunx tsc --noEmit",
-    "test": "echo 'no tests for __SITE_NAME__'",
-    "clean": "rm -rf dist .output .vinxi .tanstack"
+    "dev": "echo 'apps/_template is a scaffold — run scripts/new-site.sh first' && exit 1",
+    "build": "echo 'template — skipped' && exit 0",
+    "typecheck": "echo 'template — skipped' && exit 0",
+    "test": "echo 'template — skipped' && exit 0",
+    "lint": "echo 'template — skipped' && exit 0",
+    "clean": "rm -rf dist .output .vinxi .tanstack",
+    "_real-dev": "vite dev",
+    "_real-prebuild": "bun ./scripts/prebuild.ts",
+    "_real-build": "bun run _real-prebuild && vite build",
+    "_real-preview": "vite preview",
+    "_real-typecheck": "bunx tsc --noEmit"
   },
   "dependencies": {
     "@tanstack/react-router": "1.169.2",

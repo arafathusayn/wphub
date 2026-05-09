@@ -40,6 +40,18 @@ find "$TARGET" -type f \( -name '*.json' -o -name '*.ts' -o -name '*.tsx' -o -na
 find "$TARGET" -type f \( -name '*.json' -o -name '*.ts' -o -name '*.tsx' \) \
   -exec perl -i -pe "s/__WPCOM_BLOG_ID__/$BLOG_ID/g" {} \;
 
+# Activate the real lifecycle scripts (the template ships with no-op
+# placeholders so `bun run --filter '*'` doesn't try to build a half-set
+# scaffold during normal repo work).
+perl -i -0pe '
+  s/"dev":\s*"echo[^"]+"\s*&&\s*exit\s+1"/\"dev\": \"vite dev\"/;
+  s/"build":\s*"echo .template . skipped. && exit 0"/\"prebuild\": \"bun .\/scripts\/prebuild.ts\",\n    \"build\": \"bun run prebuild && vite build\"/;
+  s/"typecheck":\s*"echo .template . skipped. && exit 0"/\"typecheck\": \"bunx tsc --noEmit\"/;
+  s/"test":\s*"echo .template . skipped. && exit 0"/\"test\": \"echo no tests\"/;
+  s/"lint":\s*"echo .template . skipped. && exit 0",?\n\s*//;
+  s/,?\n\s*"_real-[a-z-]+":\s*"[^"]*"//g;
+' "$TARGET/package.json"
+
 WORKFLOWS="$REPO_ROOT/.github/workflows"
 
 cat > "$WORKFLOWS/poll-$SITE_NAME.yml" <<EOF

@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { type WPPage, PageSchema, WPNotFoundError } from "@wpcrhub/wpcom-rest";
+import { PageSchema, WPNotFoundError, type WPPage } from "@wpcrhub/wpcom-rest";
 import { HtmlText } from "~/components/HtmlText";
 import { wp } from "~/lib/wp";
 

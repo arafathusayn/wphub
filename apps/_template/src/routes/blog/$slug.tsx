@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { type WPPost, PostSchema, WPNotFoundError } from "@wpcrhub/wpcom-rest";
+import { PostSchema, WPNotFoundError, type WPPost } from "@wpcrhub/wpcom-rest";
 import { PostView } from "~/components/PostView";
 import { wp } from "~/lib/wp";
 

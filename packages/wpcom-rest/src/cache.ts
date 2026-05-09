@@ -60,9 +60,6 @@ const SETTINGS_PATH = "/settings";
 
 const POSTS_FP_PATH = "/posts?per_page=100&_fields=id,modified,status&status=publish";
 const PAGES_FP_PATH = "/pages?per_page=100&_fields=id,modified,status&status=publish";
-const CATEGORIES_FP_PATH = "/categories?per_page=100&_fields=id,name,slug,count";
-const TAGS_FP_PATH = "/tags?per_page=100&_fields=id,name,slug,count";
-const MEDIA_FP_PATH = "/media?per_page=100&_fields=id,modified,source_url";
 const SETTINGS_FP_FIELDS = ["title", "description", "site_logo"] as const;
 
 export interface PrefetchResult {
@@ -221,7 +218,10 @@ async function tolerate<T>(label: string, fn: () => Promise<T>, fallback: T): Pr
   try {
     return await fn();
   } catch (err) {
-    console.warn(`[wpcom-rest] /${label} unavailable (likely auth-gated); using empty fallback`, err);
+    console.warn(
+      `[wpcom-rest] /${label} unavailable (likely auth-gated); using empty fallback`,
+      err,
+    );
     return fallback;
   }
 }

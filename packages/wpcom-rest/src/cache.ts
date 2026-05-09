@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import type { WPClient } from "./client.ts";
 import {
   MediaSchema,
@@ -210,17 +209,26 @@ function stableSort<T>(arr: ReadonlyArray<T>, key: (x: T) => number): T[] {
   return [...arr].sort((a, b) => key(a) - key(b));
 }
 
-function sha256(input: string): string {
-  return createHash("sha256").update(input, "utf8").digest("hex");
+/**
+ * Web Crypto SHA-256 — works in Bun, Node 20+, browsers, and Workers
+ * without a `node:crypto` import (which Vite would otherwise flag as a
+ * browser-externalised module even when it's only ever called server-side).
+ */
+async function sha256(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function tolerate<T>(label: string, fn: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await fn();
   } catch (err) {
+    const status =
+      err && typeof err === "object" && "status" in err ? (err as { status: number }).status : "?";
     console.warn(
-      `[wpcom-rest] /${label} unavailable (likely auth-gated); using empty fallback`,
-      err,
+      `[wpcom-rest] /${label} unavailable (HTTP ${status}); using empty fallback. ` +
+        `Common cause: site in Coming Soon / Private mode (auth-gated REST endpoints).`,
     );
     return fallback;
   }

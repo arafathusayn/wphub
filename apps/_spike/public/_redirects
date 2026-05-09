@@ -1,0 +1,4 @@
+# Cloudflare Pages _redirects fixture (Phase 0.5 verification).
+# Format: <from> <to> <status>
+# After deploy, curl https://<deploy>/test-redirect → 301 to /p/hello-world
+/test-redirect  /p/hello-world  301

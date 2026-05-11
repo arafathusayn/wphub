@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { listPageSlugs, listPostSlugs, WPClient, wpcomDev } from "@wpcrhub/wpcom-rest";
@@ -31,6 +32,7 @@ export default defineConfig(async () => {
     server: { port: 3000 },
     resolve: { tsconfigPaths: true },
     plugins: [
+      tailwindcss(),
       wpcomDev({ blogId: BLOG_ID }),
       tanstackStart({
         srcDirectory: "src",

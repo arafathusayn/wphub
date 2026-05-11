@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --color-neutral:         #ffffff; /* navbar, footer */
+  --color-neutral-content: #1a1a1a; /* text on neutral bg */
+  --color-primary:         #1a4fb5; /* main CTA buttons — logo blue */
+  --color-accent:          #0052cc; /* icon highlights, book a tour */
+  --color-secondary:       #dce8ff; /* MeetingRooms section bg */
+  --color-info:            #0052cc; /* book a tour button */
+  --color-base-100:        #f0f4ff; /* main section background */
+  --color-base-200:        #e8f5f0; /* alternate sections, hero button */
+}
+
+@font-face {
+  font-family: 'Reckless';
+  src: url('./assets/fonts/Reckless-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  background-color: var(--color-neutral);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Reckless', serif;
+}
+
+section {
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.bleed-right-track {
+  padding-left: 24px;
+  padding-right: 0;
+}
+@media (min-width: 1024px) {
+  .bleed-right-track {
+    padding-left: max(32px, calc((100vw - 1280px) / 2 + 32px));
+  }
+}

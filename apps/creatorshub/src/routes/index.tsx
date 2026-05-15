@@ -13,6 +13,9 @@ import MeetingRooms from "~/components/MeetingRooms/MeetingRooms";
 import { fetchMeetingRooms, type MeetingRoomsData } from "~/components/MeetingRooms/loader";
 import EventSpaces from "~/components/EventSpaces/EventSpaces";
 import { fetchEventSpaces, type EventSpacesData } from "~/components/EventSpaces/loader";
+import WhyChooseUs from "~/components/WhyChooseUs/WhyChooseUs";
+import Enquire from "~/components/Enquire/Enquire";
+import Footer from "~/components/Footer/Footer";
 import Reviews from "~/components/Reviews/Reviews";
 import { fetchReviews } from "~/components/Reviews/loader";
 import type { Review } from "~/components/Reviews/types";
@@ -52,6 +55,9 @@ function HomePage() {
       {meetingRooms && <MeetingRooms {...meetingRooms} />}
       {eventSpaces && <EventSpaces {...eventSpaces} />}
       <Reviews items={reviews} />
+      <WhyChooseUs />
+      <Enquire />
+      <Footer />
     </main>
   );
 }

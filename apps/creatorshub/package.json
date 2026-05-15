@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.0",
+    "@tanstack/react-form": "1.32.0",
     "@tanstack/react-router": "1.169.2",
     "@tanstack/react-start": "1.167.65",
     "@wpcrhub/wpcom-rest": "workspace:*",

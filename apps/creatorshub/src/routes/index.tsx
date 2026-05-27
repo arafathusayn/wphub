@@ -3,6 +3,9 @@ import Navbar from "~/components/Navbar/Navbar";
 import HeroImage from "~/components/Hero/HeroImage";
 import HeroSearch from "~/components/Hero/HeroSearch";
 import { fetchHero, type HeroData } from "~/components/Hero/loader";
+import MembershipPlans from "~/components/MembershipPlans/MembershipPlans";
+import { fetchMembershipPlans } from "~/components/MembershipPlans/loader";
+import type { MembershipPlan } from "~/components/MembershipPlans/types";
 import DedicatedOffices from "~/components/DedicatedOffices/DedicatedOffices";
 import { fetchDedicatedOffices } from "~/components/DedicatedOffices/loader";
 import type { DedicatedOffice } from "~/components/DedicatedOffices/types";
@@ -23,22 +26,24 @@ import { wp } from "~/lib/wp";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [hero, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews] = await Promise.all([
+    const [hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews] = await Promise.all([
       fetchHero(),
+      fetchMembershipPlans(wp),
       fetchDedicatedOffices(wp),
       fetchOtherSpaces(wp),
       fetchMeetingRooms(),
       fetchEventSpaces(),
       fetchReviews(wp),
     ]);
-    return { hero, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews };
+    return { hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews };
   },
   component: HomePage,
 });
 
 function HomePage() {
-  const { hero, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews } = Route.useLoaderData() as {
+  const { hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews } = Route.useLoaderData() as {
     hero: HeroData | null;
+    membershipPlans: MembershipPlan[];
     dedicatedOffices: DedicatedOffice[];
     otherSpaces: OtherSpace[];
     meetingRooms: MeetingRoomsData | null;
@@ -50,6 +55,7 @@ function HomePage() {
       <Navbar />
       {hero && <HeroImage {...hero} />}
       <HeroSearch />
+      <MembershipPlans items={membershipPlans} />
       <DedicatedOffices items={dedicatedOffices} />
       <OtherSpaces items={otherSpaces} />
       {meetingRooms && <MeetingRooms {...meetingRooms} />}

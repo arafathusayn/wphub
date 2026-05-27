@@ -55,14 +55,28 @@ function HomePage() {
       <Navbar />
       {hero && <HeroImage {...hero} />}
       <HeroSearch />
-      <MembershipPlans items={membershipPlans} />
-      <DedicatedOffices items={dedicatedOffices} />
+      <div id="membership" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
+        <MembershipPlans items={membershipPlans} />
+      </div>
+      <div id="spaces" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
+        <DedicatedOffices items={dedicatedOffices} />
+      </div>
       <OtherSpaces items={otherSpaces} />
-      {meetingRooms && <MeetingRooms {...meetingRooms} />}
-      {eventSpaces && <EventSpaces {...eventSpaces} />}
+      {meetingRooms && (
+        <div id="meeting-rooms" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
+          <MeetingRooms {...meetingRooms} />
+        </div>
+      )}
+      {eventSpaces && (
+        <div id="event-spaces" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
+          <EventSpaces {...eventSpaces} />
+        </div>
+      )}
       <Reviews items={reviews} />
       <WhyChooseUs />
-      <Enquire />
+      <div id="enquire" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
+        <Enquire />
+      </div>
       <Footer />
     </main>
   );

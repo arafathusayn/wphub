@@ -15,13 +15,13 @@ export default function MeetingRooms({ paragraphs, image }: MeetingRoomsData) {
             </p>
           ))}
 
-          <a
+          {/* <a
             href="#"
             className="mt-4 px-6 py-3 rounded-full text-white font-semibold text-sm transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--color-primary)" }}
           >
             View Meeting Rooms
-          </a>
+          </a> */}
         </div>
 
         <div className="order-first lg:order-last lg:w-1/2 px-4 py-6 lg:py-8">

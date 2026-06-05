@@ -23,13 +23,13 @@ export default function EventSpaces({ paragraphs, image }: EventSpacesData) {
             </p>
           ))}
 
-          <a
+          {/* <a
             href="#"
             className="px-6 py-3 rounded-full text-white font-semibold text-sm transition-opacity hover:opacity-90"
             style={{ backgroundColor: "var(--color-primary)" }}
           >
             Explore spaces
-          </a>
+          </a> */}
         </div>
       </div>
     </section>

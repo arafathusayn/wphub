@@ -18,12 +18,13 @@ export default function OtherSpaceCard({ name, description, fromPrice, image }: 
           {fromPrice}
         </p>
 
-        <button
+        <a
+          href="#enquire"
           className="w-fit px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-opacity hover:opacity-90"
           style={{ backgroundColor: "var(--color-primary)" }}
         >
           Enquire
-        </button>
+        </a>
       </div>
     </div>
   );

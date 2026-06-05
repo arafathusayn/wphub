@@ -27,12 +27,13 @@ export default function DedicatedOfficeCard({ name, subtitle, shortTerm, longTer
           </div>
         </div>
 
-        <button
+        <a
+          href="#enquire"
           className="mt-auto w-fit px-5 py-2.5 rounded-full text-white text-sm font-semibold transition-opacity hover:opacity-90"
           style={{ backgroundColor: "var(--color-primary)" }}
         >
           Enquire
-        </button>
+        </a>
       </div>
     </div>
   );

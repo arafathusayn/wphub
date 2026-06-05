@@ -53,15 +53,16 @@ export default function MembershipPlanCard({ name, monthly, quarterly, features,
         </ul>
 
         {/* CTA */}
-        <button
-          className="mt-auto w-full py-3 rounded-full font-semibold text-[15px] transition-opacity hover:opacity-90"
+        <a
+          href="#enquire"
+          className="mt-auto w-full py-3 rounded-full font-semibold text-[15px] transition-opacity hover:opacity-90 block text-center"
           style={highlighted
             ? { backgroundColor: 'var(--color-primary)', color: '#fff' }
             : { border: '2px solid var(--color-primary)', color: 'var(--color-primary)', backgroundColor: 'transparent' }
           }
         >
           Enquire
-        </button>
+        </a>
       </div>
     </div>
   )

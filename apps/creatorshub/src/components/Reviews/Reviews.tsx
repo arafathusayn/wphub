@@ -75,9 +75,9 @@ export default function Reviews({ items }: { items: Review[] }) {
         </div>
 
         <div className="flex justify-center items-center gap-2 mt-8">
-          {scrollSnaps.map((_, i) => (
+          {scrollSnaps.map((snap, i) => (
             <button
-              key={i}
+              key={snap}
               type="button"
               aria-label={`Go to review ${i + 1}`}
               onClick={() => scrollTo(i)}

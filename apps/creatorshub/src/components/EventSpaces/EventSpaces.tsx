@@ -13,12 +13,19 @@ export default function EventSpaces({ paragraphs, image }: EventSpacesData) {
         </div>
 
         <div className="flex flex-col justify-center items-center lg:items-start text-center lg:text-left px-6 lg:px-8 py-12 lg:py-0 lg:w-1/2">
-          <h2 className="mb-6 text-[28px] md:text-[60px]" style={{ fontWeight: 600, color: "var(--color-neutral-content)" }}>
+          <h2
+            className="mb-6 text-[28px] md:text-[60px]"
+            style={{ fontWeight: 600, color: "var(--color-neutral-content)" }}
+          >
             Event Spaces
           </h2>
 
-          {paragraphs.map((text, i) => (
-            <p key={i} className="mb-8 leading-relaxed" style={{ fontSize: "16px", fontWeight: 400, color: "var(--color-neutral-content)" }}>
+          {paragraphs.map((text) => (
+            <p
+              key={text}
+              className="mb-8 leading-relaxed"
+              style={{ fontSize: "16px", fontWeight: 400, color: "var(--color-neutral-content)" }}
+            >
               {text}
             </p>
           ))}

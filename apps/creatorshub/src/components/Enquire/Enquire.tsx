@@ -1,40 +1,39 @@
-import { useForm } from '@tanstack/react-form'
+import { useForm } from "@tanstack/react-form";
 
-const INTERESTS = ['Memberships', 'Meeting Rooms', 'Event Spaces']
+const INTERESTS = ["Memberships", "Meeting Rooms", "Event Spaces"];
 // const LOCATION_OPTIONS = ['Borough', 'Liverpool Street', 'Fulham', 'Highbury & Islington', 'Holborn']
 
-const BG = 'var(--color-base-100)'
+const BG = "var(--color-base-100)";
 
 const INPUT_CLASS =
-  'w-full border border-gray-400 rounded px-3 text-gray-900 text-[16px] outline-none focus:border-gray-700'
-const LABEL_CLASS = 'block text-gray-800 text-[16px] mb-1.5'
-const ERROR_CLASS = 'text-[#fa4c13] text-[14px] mt-1'
-const INPUT_STYLE = { backgroundColor: BG, height: '40px' }
+  "w-full border border-gray-400 rounded px-3 text-gray-900 text-[16px] outline-none focus:border-gray-700";
+const LABEL_CLASS = "block text-gray-800 text-[16px] mb-1.5";
+const ERROR_CLASS = "text-[#fa4c13] text-[14px] mt-1";
+const INPUT_STYLE = { backgroundColor: BG, height: "40px" };
 
 function FieldError({ message }: { message: string }) {
-  return <p className={ERROR_CLASS}>{message}</p>
+  return <p className={ERROR_CLASS}>{message}</p>;
 }
 
 export default function Enquire() {
   const form = useForm({
     defaultValues: {
-      firstName: '',
-      lastName: '',
-      email: '',
-      company: '',
-      interest: '',
-      location: '',
-      additional: '',
+      firstName: "",
+      lastName: "",
+      email: "",
+      company: "",
+      interest: "",
+      location: "",
+      additional: "",
     },
     onSubmit: async ({ value }) => {
-      console.log(value)
+      console.log(value);
     },
-  })
+  });
 
   return (
     <section className="w-full pt-8 pb-16 lg:pb-24" style={{ backgroundColor: BG }}>
-      <div className="mx-auto px-6 lg:px-8" style={{ maxWidth: '1280px' }}>
-
+      <div className="mx-auto px-6 lg:px-8" style={{ maxWidth: "1280px" }}>
         <h2
           className="text-center text-gray-900 mb-4 text-[36px] lg:text-[48px]"
           style={{ fontWeight: 700 }}
@@ -43,24 +42,33 @@ export default function Enquire() {
         </h2>
         <p
           className="text-center text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed"
-          style={{ fontSize: '16px' }}
+          style={{ fontSize: "16px" }}
         >
-          Get in touch with our team to discuss your workspace requirements or find out more
-          about our offering.
+          Get in touch with our team to discuss your workspace requirements or find out more about
+          our offering.
         </p>
 
         <form
           onSubmit={(e) => {
-            e.preventDefault()
-            form.handleSubmit()
+            e.preventDefault();
+            form.handleSubmit();
           }}
-          style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}
+          style={{
+            maxWidth: "700px",
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: "20px",
+          }}
         >
           {/* First Name / Last Name */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <form.Field
               name="firstName"
-              validators={{ onSubmit: ({ value }) => !value ? 'Please complete this required field.' : undefined }}
+              validators={{
+                onSubmit: ({ value }) =>
+                  !value ? "Please complete this required field." : undefined,
+              }}
             >
               {(field) => (
                 <div style={{ minWidth: 0 }}>
@@ -84,7 +92,10 @@ export default function Enquire() {
 
             <form.Field
               name="lastName"
-              validators={{ onSubmit: ({ value }) => !value ? 'Please complete this required field.' : undefined }}
+              validators={{
+                onSubmit: ({ value }) =>
+                  !value ? "Please complete this required field." : undefined,
+              }}
             >
               {(field) => (
                 <div style={{ minWidth: 0 }}>
@@ -113,9 +124,10 @@ export default function Enquire() {
               name="email"
               validators={{
                 onSubmit: ({ value }) => {
-                  if (!value) return 'Please complete this required field.'
-                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Please enter a valid email.'
-                  return undefined
+                  if (!value) return "Please complete this required field.";
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+                    return "Please enter a valid email.";
+                  return undefined;
                 },
               }}
             >
@@ -142,7 +154,10 @@ export default function Enquire() {
 
             <form.Field
               name="company"
-              validators={{ onSubmit: ({ value }) => !value ? 'Please complete this required field.' : undefined }}
+              validators={{
+                onSubmit: ({ value }) =>
+                  !value ? "Please complete this required field." : undefined,
+              }}
             >
               {(field) => (
                 <div style={{ minWidth: 0 }}>
@@ -168,7 +183,10 @@ export default function Enquire() {
           {/* I'm interested in */}
           <form.Field
             name="interest"
-            validators={{ onSubmit: ({ value }) => !value ? 'Please complete this required field.' : undefined }}
+            validators={{
+              onSubmit: ({ value }) =>
+                !value ? "Please complete this required field." : undefined,
+            }}
           >
             {(field) => (
               <div>
@@ -185,7 +203,9 @@ export default function Enquire() {
                 >
                   <option value="" disabled />
                   {INTERESTS.map((opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
                   ))}
                 </select>
                 {field.state.meta.errors.length > 0 && (
@@ -229,12 +249,14 @@ export default function Enquire() {
           <form.Field name="additional">
             {(field) => (
               <div>
-                <label htmlFor="additional" className={LABEL_CLASS}>Additional Information</label>
+                <label htmlFor="additional" className={LABEL_CLASS}>
+                  Additional Information
+                </label>
                 <textarea
                   id="additional"
                   rows={4}
                   className={`${INPUT_CLASS} resize-y`}
-                  style={{ backgroundColor: BG, padding: '10px 12px' }}
+                  style={{ backgroundColor: BG, padding: "10px 12px" }}
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
@@ -244,10 +266,10 @@ export default function Enquire() {
           </form.Field>
 
           {/* Privacy notice */}
-          <p className="text-gray-600 leading-relaxed" style={{ fontSize: '16px' }}>
+          <p className="text-gray-600 leading-relaxed" style={{ fontSize: "16px" }}>
             Creators Hub needs the contact information you provide to us to contact you about our
-            products and services. You may unsubscribe at any time. Please review our{' '}
-            <a href="#" className="underline text-gray-700 hover:opacity-70">Privacy Policy</a>.
+            products and services.
+            {/* <a href="#" className="underline text-gray-700 hover:opacity-70">Privacy Policy</a>. */}
           </p>
 
           {/* Submit */}
@@ -255,7 +277,12 @@ export default function Enquire() {
             <button
               type="submit"
               className="px-10 py-3 rounded-full font-semibold transition-opacity hover:opacity-70"
-              style={{ border: '2px solid var(--color-primary)', color: 'var(--color-primary)', backgroundColor: 'transparent', fontSize: '16px' }}
+              style={{
+                border: "2px solid var(--color-primary)",
+                color: "var(--color-primary)",
+                backgroundColor: "transparent",
+                fontSize: "16px",
+              }}
             >
               Enquire
             </button>
@@ -263,5 +290,5 @@ export default function Enquire() {
         </form>
       </div>
     </section>
-  )
+  );
 }

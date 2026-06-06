@@ -1,32 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Navbar from "~/components/Navbar/Navbar";
-import HeroImage from "~/components/Hero/HeroImage";
-import HeroSearch from "~/components/Hero/HeroSearch";
-import { fetchHero, type HeroData } from "~/components/Hero/loader";
-import MembershipPlans from "~/components/MembershipPlans/MembershipPlans";
-import { fetchMembershipPlans } from "~/components/MembershipPlans/loader";
-import type { MembershipPlan } from "~/components/MembershipPlans/types";
 import DedicatedOffices from "~/components/DedicatedOffices/DedicatedOffices";
 import { fetchDedicatedOffices } from "~/components/DedicatedOffices/loader";
 import type { DedicatedOffice } from "~/components/DedicatedOffices/types";
-import OtherSpaces from "~/components/OtherSpaces/OtherSpaces";
-import { fetchOtherSpaces } from "~/components/OtherSpaces/loader";
-import type { OtherSpace } from "~/components/OtherSpaces/types";
-import MeetingRooms from "~/components/MeetingRooms/MeetingRooms";
-import { fetchMeetingRooms, type MeetingRoomsData } from "~/components/MeetingRooms/loader";
-import EventSpaces from "~/components/EventSpaces/EventSpaces";
-import { fetchEventSpaces, type EventSpacesData } from "~/components/EventSpaces/loader";
-import WhyChooseUs from "~/components/WhyChooseUs/WhyChooseUs";
 import Enquire from "~/components/Enquire/Enquire";
+import EventSpaces from "~/components/EventSpaces/EventSpaces";
+import { type EventSpacesData, fetchEventSpaces } from "~/components/EventSpaces/loader";
 import Footer from "~/components/Footer/Footer";
-import Reviews from "~/components/Reviews/Reviews";
+import HeroImage from "~/components/Hero/HeroImage";
+import HeroSearch from "~/components/Hero/HeroSearch";
+import { fetchHero, type HeroData } from "~/components/Hero/loader";
+import { fetchMeetingRooms, type MeetingRoomsData } from "~/components/MeetingRooms/loader";
+import MeetingRooms from "~/components/MeetingRooms/MeetingRooms";
+import { fetchMembershipPlans } from "~/components/MembershipPlans/loader";
+import MembershipPlans from "~/components/MembershipPlans/MembershipPlans";
+import type { MembershipPlan } from "~/components/MembershipPlans/types";
+import Navbar from "~/components/Navbar/Navbar";
+import { fetchOtherSpaces } from "~/components/OtherSpaces/loader";
+import OtherSpaces from "~/components/OtherSpaces/OtherSpaces";
+import type { OtherSpace } from "~/components/OtherSpaces/types";
 import { fetchReviews } from "~/components/Reviews/loader";
+import Reviews from "~/components/Reviews/Reviews";
 import type { Review } from "~/components/Reviews/types";
+import WhyChooseUs from "~/components/WhyChooseUs/WhyChooseUs";
 import { wp } from "~/lib/wp";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const [hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews] = await Promise.all([
+    const [
+      hero,
+      membershipPlans,
+      dedicatedOffices,
+      otherSpaces,
+      meetingRooms,
+      eventSpaces,
+      reviews,
+    ] = await Promise.all([
       fetchHero(),
       fetchMembershipPlans(wp),
       fetchDedicatedOffices(wp),
@@ -35,13 +43,29 @@ export const Route = createFileRoute("/")({
       fetchEventSpaces(),
       fetchReviews(wp),
     ]);
-    return { hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews };
+    return {
+      hero,
+      membershipPlans,
+      dedicatedOffices,
+      otherSpaces,
+      meetingRooms,
+      eventSpaces,
+      reviews,
+    };
   },
   component: HomePage,
 });
 
 function HomePage() {
-  const { hero, membershipPlans, dedicatedOffices, otherSpaces, meetingRooms, eventSpaces, reviews } = Route.useLoaderData() as {
+  const {
+    hero,
+    membershipPlans,
+    dedicatedOffices,
+    otherSpaces,
+    meetingRooms,
+    eventSpaces,
+    reviews,
+  } = Route.useLoaderData() as {
     hero: HeroData | null;
     membershipPlans: MembershipPlan[];
     dedicatedOffices: DedicatedOffice[];

@@ -1,6 +1,12 @@
 import type { DedicatedOffice } from "./types";
 
-export default function DedicatedOfficeCard({ name, subtitle, shortTerm, longTerm, image }: DedicatedOffice) {
+export default function DedicatedOfficeCard({
+  name,
+  subtitle,
+  shortTerm,
+  longTerm,
+  image,
+}: DedicatedOffice) {
   return (
     <div className="shrink-0 bg-white rounded-2xl overflow-hidden flex flex-col w-[260px] h-110 lg:w-[370px] lg:h-[470px]">
       <img
@@ -19,11 +25,15 @@ export default function DedicatedOfficeCard({ name, subtitle, shortTerm, longTer
         <div className="flex flex-col gap-3 mb-4 pb-4 border-b border-gray-100">
           <div className="flex items-center justify-between">
             <span className="text-gray-500 text-[13px]">Short Term</span>
-            <span className="font-semibold text-[15px]" style={{ color: "var(--color-primary)" }}>{shortTerm}</span>
+            <span className="font-semibold text-[15px]" style={{ color: "var(--color-primary)" }}>
+              {shortTerm}
+            </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-gray-500 text-[13px]">Long Term</span>
-            <span className="font-semibold text-[15px]" style={{ color: "var(--color-primary)" }}>{longTerm}</span>
+            <span className="font-semibold text-[15px]" style={{ color: "var(--color-primary)" }}>
+              {longTerm}
+            </span>
           </div>
         </div>
 

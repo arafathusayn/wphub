@@ -3,7 +3,10 @@ import type { OtherSpace } from "./types";
 
 export default function OtherSpaces({ items }: { items: OtherSpace[] }) {
   return (
-    <section className="w-full pt-8 pb-16 lg:pt-12 lg:pb-24" style={{ backgroundColor: "var(--color-base-100)" }}>
+    <section
+      className="w-full pt-8 pb-16 lg:pt-12 lg:pb-24"
+      style={{ backgroundColor: "var(--color-base-100)" }}
+    >
       <div className="mx-auto px-6 lg:px-8" style={{ maxWidth: "1280px" }}>
         <h2 className="text-gray-900 text-[28px] lg:text-[52px] mb-3" style={{ fontWeight: 600 }}>
           Other Spaces

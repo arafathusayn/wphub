@@ -1,5 +1,5 @@
-import SearchCard from "./SearchCard";
 import type { HeroData } from "./loader";
+import SearchCard from "./SearchCard";
 
 export default function HeroImage({ src, alt }: HeroData) {
   return (
@@ -9,11 +9,17 @@ export default function HeroImage({ src, alt }: HeroData) {
 
       <div className="absolute top-[140px] md:top-[180px] lg:top-[200px] left-0 right-0 px-6 lg:px-8">
         <div className="w-full mx-auto lg:pl-16" style={{ maxWidth: "1280px" }}>
-          <h1
-            className="text-white font-black leading-tight max-w-xs md:max-w-lg lg:max-w-xl text-[35px] md:text-[60px]"
-          >
-            <span className="md:hidden">Spaces To Start<br />Room to Grow.</span>
-            <span className="hidden md:inline">Spaces To Start<br />Room to Grow.</span>
+          <h1 className="text-white font-black leading-tight max-w-xs md:max-w-lg lg:max-w-xl text-[35px] md:text-[60px]">
+            <span className="md:hidden">
+              Spaces To Start
+              <br />
+              Room to Grow.
+            </span>
+            <span className="hidden md:inline">
+              Spaces To Start
+              <br />
+              Room to Grow.
+            </span>
           </h1>
 
           {/* <a

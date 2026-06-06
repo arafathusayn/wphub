@@ -1,4 +1,4 @@
-import { PostSchema, TermSchema, type WPPost, WPClient } from "@wpcrhub/wpcom-rest";
+import { PostSchema, TermSchema, type WPClient, type WPPost } from "@wpcrhub/wpcom-rest";
 import type { Review } from "./types";
 
 const REVIEW_CATEGORY_SLUG = "review";

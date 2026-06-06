@@ -3,7 +3,12 @@ import type { OtherSpace } from "./types";
 export default function OtherSpaceCard({ name, description, fromPrice, image }: OtherSpace) {
   return (
     <div className="bg-white rounded-2xl overflow-hidden flex flex-col h-[510px]">
-      <img src={image} alt={name} className="w-full shrink-0 object-cover" style={{ height: "200px" }} />
+      <img
+        src={image}
+        alt={name}
+        className="w-full shrink-0 object-cover"
+        style={{ height: "200px" }}
+      />
 
       <div className="flex flex-col flex-1 p-5">
         <h3 className="text-gray-900 text-[20px] lg:text-[26px] mb-2" style={{ fontWeight: 600 }}>

@@ -1,6 +1,8 @@
 import { Star, User } from "lucide-react";
 import type { Review } from "./types";
 
+const STAR_POSITIONS = [1, 2, 3, 4, 5];
+
 export default function ReviewCard({ name, role, rating = 5, quote, image }: Review) {
   return (
     <div className="bg-white rounded-2xl p-8 flex flex-col items-center text-center h-full">
@@ -13,31 +15,24 @@ export default function ReviewCard({ name, role, rating = 5, quote, image }: Rev
       </div>
 
       <div className="flex items-center gap-0.5 mb-4">
-        {Array.from({ length: 5 }).map((_, i) => (
+        {STAR_POSITIONS.map((star) => (
           <Star
-            key={i}
+            key={star}
             size={18}
             className={
-              i < rating
-                ? "fill-yellow-400 text-yellow-400"
-                : "fill-gray-200 text-gray-200"
+              star <= rating ? "fill-yellow-400 text-yellow-400" : "fill-gray-200 text-gray-200"
             }
           />
         ))}
       </div>
 
       <p className="text-gray-700 text-[15px] leading-relaxed mb-6 flex-1">
-        <span dangerouslySetInnerHTML={{ __html: `“${quote}”` }} />
+        <span>{`“${quote}”`}</span>
       </p>
 
       <div>
         <div className="text-gray-900 font-semibold text-[15px]">{name}</div>
-        {role && (
-          <div
-            className="text-gray-500 text-[13px]"
-            dangerouslySetInnerHTML={{ __html: role }}
-          />
-        )}
+        {role && <div className="text-gray-500 text-[13px]">{role}</div>}
       </div>
     </div>
   );

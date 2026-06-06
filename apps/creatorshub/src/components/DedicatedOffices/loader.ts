@@ -1,4 +1,5 @@
-import { PostSchema, TermSchema, type WPPost, WPClient } from "@wpcrhub/wpcom-rest";
+import { PostSchema, TermSchema, type WPClient, type WPPost } from "@wpcrhub/wpcom-rest";
+
 import type { DedicatedOffice } from "./types";
 
 const CATEGORY_SLUG = "dedicated-office";

@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --color-neutral:         #ffffff; /* navbar, footer */
+  --color-neutral: #ffffff; /* navbar, footer */
   --color-neutral-content: #1a1a1a; /* text on neutral bg */
-  --color-primary:         #1a4fb5; /* main CTA buttons — logo blue */
-  --color-accent:          #0052cc; /* icon highlights, book a tour */
-  --color-secondary:       #dce8ff; /* MeetingRooms section bg */
-  --color-info:            #0052cc; /* book a tour button */
-  --color-base-100:        #f0f4ff; /* main section background */
-  --color-base-200:        #e8f5f0; /* alternate sections, hero button */
+  --color-primary: #1a4fb5; /* main CTA buttons — logo blue */
+  --color-accent: #0052cc; /* icon highlights, book a tour */
+  --color-secondary: #dce8ff; /* MeetingRooms section bg */
+  --color-info: #0052cc; /* book a tour button */
+  --color-base-100: #f0f4ff; /* main section background */
+  --color-base-200: #e8f5f0; /* alternate sections, hero button */
 }
 
 @font-face {
-  font-family: 'Reckless';
-  src: url('./assets/fonts/Reckless-SemiBold.woff2') format('woff2');
+  font-family: "Reckless";
+  src: url("./assets/fonts/Reckless-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -25,14 +25,20 @@ html {
   scroll-behavior: smooth;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
-  font-family: 'Kantumruy Pro', sans-serif;
+  font-family: "Kantumruy Pro", sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Reckless', serif;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Reckless", serif;
 }
 
 section {

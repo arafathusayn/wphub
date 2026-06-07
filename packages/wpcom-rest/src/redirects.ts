@@ -206,7 +206,13 @@ export function emitVercelRedirects(
 
 function postsAndPagesById(ledger: Ledger | null): Map<number, "post" | "page"> {
   const m = new Map<number, "post" | "page">();
-  if (!ledger) return m;
+  if (
+    !ledger ||
+    !Array.isArray((ledger as { posts?: unknown }).posts) ||
+    !Array.isArray((ledger as { pages?: unknown }).pages)
+  ) {
+    return m;
+  }
   for (const p of ledger.posts) m.set(p.id, "post");
   for (const p of ledger.pages) m.set(p.id, "page");
   return m;

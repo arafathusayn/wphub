@@ -163,6 +163,15 @@ describe("redirects / ledger", () => {
     expect(body).toContain("/gone / 301");
   });
 
+  it("emitCloudflareRedirects tolerates an empty previous ledger on first build", () => {
+    const diff = {
+      added: [],
+      renamed: [{ id: 10, oldSlug: "old", newSlug: "new" }],
+      removed: [{ id: 11, oldSlug: "gone" }],
+    };
+    expect(() => emitCloudflareRedirects(diff, {} as Ledger)).not.toThrow();
+  });
+
   it("validateReserved throws WPReservedSlugError listing collisions", () => {
     expect(() =>
       validateReserved(

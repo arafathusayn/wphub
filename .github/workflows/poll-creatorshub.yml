@@ -6,6 +6,9 @@ on:
 
 jobs:
   poll:
+    permissions:
+        actions: write
+        contents: read
     uses: ./.github/workflows/_poll.reusable.yml
     with:
       blog_id: "254763530"

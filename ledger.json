@@ -1,0 +1,123 @@
+{
+  "lastBuiltAt": "2026-06-07T13:53:34.702Z",
+  "fingerprint": "247e442e6ad2e2bd4c95e343762b074e41b7944b61bef529002aaf455c8ca312",
+  "posts": [
+    {
+      "id": 3,
+      "slug": "hello-world",
+      "status": "publish"
+    },
+    {
+      "id": 8,
+      "slug": "hello-demo",
+      "status": "publish"
+    },
+    {
+      "id": 11,
+      "slug": "rakib-ahmed",
+      "status": "publish"
+    },
+    {
+      "id": 14,
+      "slug": "sara-khan",
+      "status": "publish"
+    },
+    {
+      "id": 16,
+      "slug": "tanvir-hossain",
+      "status": "publish"
+    },
+    {
+      "id": 18,
+      "slug": "nusrat-jahan",
+      "status": "publish"
+    },
+    {
+      "id": 20,
+      "slug": "imran-chowdhury",
+      "status": "publish"
+    },
+    {
+      "id": 39,
+      "slug": "virtual-office",
+      "status": "publish"
+    },
+    {
+      "id": 44,
+      "slug": "private-desk",
+      "status": "publish"
+    },
+    {
+      "id": 48,
+      "slug": "executive-private-desk",
+      "status": "publish"
+    },
+    {
+      "id": 52,
+      "slug": "2-person-cabin",
+      "status": "publish"
+    },
+    {
+      "id": 55,
+      "slug": "4-person-cabin",
+      "status": "publish"
+    },
+    {
+      "id": 57,
+      "slug": "6-person-cabin",
+      "status": "publish"
+    },
+    {
+      "id": 59,
+      "slug": "venue-for-events",
+      "status": "publish"
+    },
+    {
+      "id": 63,
+      "slug": "meeting-space",
+      "status": "publish"
+    },
+    {
+      "id": 67,
+      "slug": "coworking-pass",
+      "status": "publish"
+    },
+    {
+      "id": 91,
+      "slug": "all-access",
+      "status": "publish"
+    },
+    {
+      "id": 94,
+      "slug": "infinity",
+      "status": "publish"
+    },
+    {
+      "id": 97,
+      "slug": "starter",
+      "status": "publish"
+    }
+  ],
+  "pages": [
+    {
+      "id": 1,
+      "slug": "about",
+      "status": "publish"
+    },
+    {
+      "id": 36,
+      "slug": "home",
+      "status": "publish"
+    },
+    {
+      "id": 72,
+      "slug": "meeting-rooms",
+      "status": "publish"
+    },
+    {
+      "id": 76,
+      "slug": "event-spaces",
+      "status": "publish"
+    }
+  ]
+}

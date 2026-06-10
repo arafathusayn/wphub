@@ -14,7 +14,7 @@ on:
         required: true
         type: string
       state_branch:
-        description: Long-lived branch holding ledger.json (e.g. _poll/site-1)
+        description: Long-lived branch holding ledger.json (e.g. _poll/creatorshub)
         required: true
         type: string
 

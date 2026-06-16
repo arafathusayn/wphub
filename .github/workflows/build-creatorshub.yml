@@ -13,7 +13,7 @@ permissions:
 env:
   SITE: creatorshub
   STATE_BRANCH: _poll/creatorshub
-  WPCOM_BLOG_ID: "254763530"
+  WPCOM_BLOG_ID: ${{ vars.WPCOM_BLOG_ID }}
   CF_PROJECT: wpcrhub-creatorshub
 
 jobs:

@@ -1,6 +1,6 @@
 {
-  "lastBuiltAt": "2026-06-16T09:30:32.819Z",
-  "fingerprint": "5ef472d58f81050e40f906961804a00d8eb7d5e9168235a437803bc26d86b141",
+  "lastBuiltAt": "2026-06-16T11:58:19.140Z",
+  "fingerprint": "67a45b1281e35a7d89c410982e8fd2705b8f57b4a3dcfd6a42a3e3a86d7a63b9",
   "posts": [
     {
       "id": 3,
@@ -95,6 +95,11 @@
     {
       "id": 116,
       "slug": "rakib-ahmed",
+      "status": "publish"
+    },
+    {
+      "id": 119,
+      "slug": "imran-khan",
       "status": "publish"
     }
   ],

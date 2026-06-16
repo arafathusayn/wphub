@@ -1,6 +1,6 @@
 {
-  "lastBuiltAt": "2026-06-16T08:34:33.176Z",
-  "fingerprint": "d8ebef03220120d4c759e3342f455cea4773b97d32fec1a46c11696e0fc84739",
+  "lastBuiltAt": "2026-06-16T09:30:32.819Z",
+  "fingerprint": "5ef472d58f81050e40f906961804a00d8eb7d5e9168235a437803bc26d86b141",
   "posts": [
     {
       "id": 3,
@@ -90,6 +90,11 @@
     {
       "id": 97,
       "slug": "starter",
+      "status": "publish"
+    },
+    {
+      "id": 116,
+      "slug": "rakib-ahmed",
       "status": "publish"
     }
   ],

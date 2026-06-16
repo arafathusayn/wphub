@@ -1,6 +1,6 @@
 {
-  "lastBuiltAt": "2026-06-16T08:17:54.688Z",
-  "fingerprint": "291787436e04a0e52eb974e49e32b0cc008d3f656681fa1dd48467e6c0e1e841",
+  "lastBuiltAt": "2026-06-16T08:34:33.176Z",
+  "fingerprint": "d8ebef03220120d4c759e3342f455cea4773b97d32fec1a46c11696e0fc84739",
   "posts": [
     {
       "id": 3,
@@ -10,11 +10,6 @@
     {
       "id": 11,
       "slug": "hello-world-2",
-      "status": "publish"
-    },
-    {
-      "id": 13,
-      "slug": "rakib-ahmed",
       "status": "publish"
     },
     {

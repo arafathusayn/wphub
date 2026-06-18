@@ -66,27 +66,10 @@ export default function Footer() {
             <FooterHeading>Follow Us</FooterHeading>
             <div className="flex items-center gap-4">
               <a
-                href={SOCIAL.linkedin}
-                aria-label="LinkedIn"
-                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center transition-opacity hover:opacity-70"
-              >
-                <span className="sr-only">LinkedIn</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill={TEXT_COLOR}
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-              <a
                 href={SOCIAL.instagram}
                 aria-label="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center transition-opacity hover:opacity-70"
               >
                 <span className="sr-only">Instagram</span>
@@ -110,6 +93,8 @@ export default function Footer() {
               <a
                 href={SOCIAL.facebook}
                 aria-label="Facebook"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center transition-opacity hover:opacity-70"
               >
                 <span className="sr-only">Facebook</span>
@@ -127,6 +112,8 @@ export default function Footer() {
               <a
                 href={SOCIAL.whatsapp}
                 aria-label="WhatsApp"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center transition-opacity hover:opacity-70"
               >
                 <span className="sr-only">WhatsApp</span>

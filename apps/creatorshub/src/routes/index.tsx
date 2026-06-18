@@ -7,7 +7,6 @@ import EventSpaces from "~/components/EventSpaces/EventSpaces";
 import { type EventSpacesData, fetchEventSpaces } from "~/components/EventSpaces/loader";
 import Footer from "~/components/Footer/Footer";
 import HeroImage from "~/components/Hero/HeroImage";
-import HeroSearch from "~/components/Hero/HeroSearch";
 import { fetchHero, type HeroData } from "~/components/Hero/loader";
 import { fetchMeetingRooms, type MeetingRoomsData } from "~/components/MeetingRooms/loader";
 import MeetingRooms from "~/components/MeetingRooms/MeetingRooms";
@@ -78,7 +77,7 @@ function HomePage() {
     <main>
       <Navbar />
       {hero && <HeroImage {...hero} />}
-      <HeroSearch />
+      {/* <HeroSearch /> */}
       <div id="membership" className="scroll-mt-[70px] lg:scroll-mt-[96px]">
         <MembershipPlans items={membershipPlans} />
       </div>

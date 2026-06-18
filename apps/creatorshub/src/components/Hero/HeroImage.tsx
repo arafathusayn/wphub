@@ -1,5 +1,5 @@
+import HeroContactActions from "./HeroContactActions";
 import type { HeroData } from "./loader";
-import SearchCard from "./SearchCard";
 
 export default function HeroImage({ src, alt }: HeroData) {
   return (
@@ -22,18 +22,8 @@ export default function HeroImage({ src, alt }: HeroData) {
             </span>
           </h1>
 
-          {/* <a
-            href="#"
-            className="mt-4 lg:mt-6 inline-flex items-center self-start px-4 py-2 lg:px-6 lg:py-3 rounded-full font-semibold text-white transition-opacity hover:opacity-90 text-[13px] lg:text-[16px]"
-            style={{ backgroundColor: "var(--color-primary)" }}
-          >
-            Explore Location
-          </a> */}
+          <HeroContactActions />
         </div>
-      </div>
-
-      <div className="hidden lg:block absolute bottom-16 left-0 right-0 px-8">
-        <SearchCard />
       </div>
     </section>
   );

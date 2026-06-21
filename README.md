@@ -1,4 +1,4 @@
-# headless-wp-crhub
+#  headless-wp-crhub
 
 Bun monorepo: one local package (`@wpcrhub/wpcom-rest`) + N TanStack
 Start SSG apps that bake WordPress.com content into static HTML at

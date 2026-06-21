@@ -1,14 +1,25 @@
 name: build creatorshub
 on:
+  # Content-driven build dispatched by poll-creatorshub.yml (commits the ledger).
   workflow_dispatch:
     inputs:
       fingerprint:
         description: Content fingerprint from polling (committed on success)
         required: false
         type: string
+  # Code-driven deploys:
+  #   push to main    -> Cloudflare production branch  -> creatorshubbd.com (+ www)
+  #   push to staging -> Cloudflare "staging" branch    -> staging.creatorshubbd.com
+  push:
+    branches: [main, staging]
 
 permissions:
   contents: write
+
+# Serialise deploys per branch so a newer commit never races an in-flight deploy.
+concurrency:
+  group: build-creatorshub-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   SITE: creatorshub
@@ -26,6 +37,19 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: 1.3.12 }
       - run: bun install --frozen-lockfile
+
+      - name: Resolve Cloudflare deploy branch
+        id: target
+        run: |
+          set -euo pipefail
+          if [ "${{ github.ref_name }}" = "staging" ]; then
+            BR=staging
+          else
+            BR=main
+          fi
+          echo "branch=$BR" >> "$GITHUB_OUTPUT"
+          echo "ref=${{ github.ref_name }} event=${{ github.event_name }} -> Cloudflare branch=$BR"
+
       - name: Materialise the previous ledger
         id: state
         run: |
@@ -38,19 +62,26 @@ jobs:
             echo "{}" > "$STATE_DIR/ledger.json"
           fi
           echo "dir=$STATE_DIR" >> "$GITHUB_OUTPUT"
+
       - name: Build
         env:
           WPCRHUB_STATE_DIR: ${{ steps.state.outputs.dir }}
           WPCRHUB_STATE_OUT: ${{ steps.state.outputs.dir }}/new-ledger.json
           WPCRHUB_FINGERPRINT: ${{ inputs.fingerprint }}
         run: bun run --filter './apps/creatorshub' build
+
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/creatorshub/.output/public --project-name=${{ env.CF_PROJECT }} --branch=main --commit-dirty=true
+          command: pages deploy apps/creatorshub/.output/public --project-name=${{ env.CF_PROJECT }} --branch=${{ steps.target.outputs.branch }} --commit-dirty=true
+
+      # Only the content-driven (poll-dispatched) production build advances the
+      # ledger. Code pushes must NOT touch it, or the poll would see a fingerprint
+      # mismatch and trigger redundant builds.
       - name: Commit ledger
+        if: github.event_name == 'workflow_dispatch' && steps.target.outputs.branch == 'main'
         env:
           STATE_DIR: ${{ steps.state.outputs.dir }}
           GIT_AUTHOR_NAME: ${{ github.actor }}

@@ -1,7 +1,14 @@
 import { useForm } from "@tanstack/react-form";
+import { useState } from "react";
+import { CONTACT } from "../Footer/footerData";
 
 const INTERESTS = ["Memberships", "Meeting Rooms", "Event Spaces"];
 // const LOCATION_OPTIONS = ['Borough', 'Liverpool Street', 'Fulham', 'Highbury & Islington', 'Holborn']
+
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
 const BG = "var(--color-base-100)";
 
@@ -16,6 +23,8 @@ function FieldError({ message }: { message: string }) {
 }
 
 export default function Enquire() {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+
   const form = useForm({
     defaultValues: {
       firstName: "",
@@ -25,9 +34,50 @@ export default function Enquire() {
       interest: "",
       location: "",
       additional: "",
+      botcheck: "", // honeypot — real users leave this empty
     },
     onSubmit: async ({ value }) => {
-      console.log(value);
+      // Honeypot tripped: silently pretend success, send nothing.
+      if (value.botcheck) {
+        setStatus("success");
+        return;
+      }
+
+      if (!WEB3FORMS_ACCESS_KEY) {
+        console.error("VITE_WEB3FORMS_ACCESS_KEY is not set — cannot send enquiry.");
+        setStatus("error");
+        return;
+      }
+
+      setStatus("submitting");
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `New enquiry from ${value.firstName} ${value.lastName} — Creators Hub`,
+            from_name: "Creators Hub Website",
+            replyto: value.email,
+            "First Name": value.firstName,
+            "Last Name": value.lastName,
+            Email: value.email,
+            Company: value.company,
+            "Interested in": value.interest,
+            "Additional Information": value.additional || "—",
+          }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          setStatus("success");
+        } else {
+          console.error("Web3Forms error:", data);
+          setStatus("error");
+        }
+      } catch (err) {
+        console.error("Enquiry submission failed:", err);
+        setStatus("error");
+      }
     },
   });
 
@@ -48,11 +98,22 @@ export default function Enquire() {
           our offering.
         </p>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            form.handleSubmit();
-          }}
+        {status === "success" ? (
+          <div
+            className="mx-auto text-center rounded-lg border border-gray-300 bg-white px-6 py-12"
+            style={{ maxWidth: "700px" }}
+          >
+            <p className="text-gray-900 text-[22px] font-semibold mb-2">Thank you!</p>
+            <p className="text-gray-600 text-[16px]">
+              We've received your enquiry and our team will be in touch shortly.
+            </p>
+          </div>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              form.handleSubmit();
+            }}
           style={{
             maxWidth: "700px",
             margin: "0 auto",
@@ -265,6 +326,21 @@ export default function Enquire() {
             )}
           </form.Field>
 
+          {/* Honeypot — hidden from real users; bots that fill it are rejected */}
+          <form.Field name="botcheck">
+            {(field) => (
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px", width: 1, height: 1 }}
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+              />
+            )}
+          </form.Field>
+
           {/* Privacy notice */}
           <p className="text-gray-600 leading-relaxed" style={{ fontSize: "16px" }}>
             Creators Hub needs the contact information you provide to us to contact you about our
@@ -272,11 +348,23 @@ export default function Enquire() {
             {/* <a href="#" className="underline text-gray-700 hover:opacity-70">Privacy Policy</a>. */}
           </p>
 
+          {/* Error message */}
+          {status === "error" && (
+            <p className="text-[#fa4c13] text-[16px]">
+              Something went wrong. Please try again, or email us directly at{" "}
+              <a href={`mailto:${CONTACT.email}`} className="underline">
+                {CONTACT.email}
+              </a>
+              .
+            </p>
+          )}
+
           {/* Submit */}
           <div className="flex justify-end">
             <button
               type="submit"
-              className="px-10 py-3 rounded-full font-semibold transition-opacity hover:opacity-70"
+              disabled={status === "submitting"}
+              className="px-10 py-3 rounded-full font-semibold transition-opacity hover:opacity-70 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 border: "2px solid var(--color-primary)",
                 color: "var(--color-primary)",
@@ -284,10 +372,11 @@ export default function Enquire() {
                 fontSize: "16px",
               }}
             >
-              Enquire
+              {status === "submitting" ? "Sending…" : "Enquire"}
             </button>
           </div>
-        </form>
+          </form>
+        )}
       </div>
     </section>
   );

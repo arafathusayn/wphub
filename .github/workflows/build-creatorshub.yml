@@ -68,6 +68,7 @@ jobs:
           WPCRHUB_STATE_DIR: ${{ steps.state.outputs.dir }}
           WPCRHUB_STATE_OUT: ${{ steps.state.outputs.dir }}/new-ledger.json
           WPCRHUB_FINGERPRINT: ${{ inputs.fingerprint }}
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
         run: bun run --filter './apps/creatorshub' build
 
       - name: Deploy
